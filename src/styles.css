@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@import '../docs/design/brand/tokens.css';
+
+@theme inline {
+  --font-sans: Inter, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--surface);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primaryForeground);
+  --color-destructive: var(--danger);
+  --color-ring: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+.brand-dark {
+  display: none;
+}
+[data-theme='dark'] .brand-light {
+  display: none;
+}
+[data-theme='dark'] .brand-dark {
+  display: block;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.desktop-sidebar img {
+  width: 220px;
+}
+.mobile-brand img {
+  width: 46px;
+}
+.skip-link {
+  @apply fixed top-2 left-2 z-30 -translate-y-24 rounded-md bg-card p-3 font-semibold focus:translate-y-0;
+}
+.nav-link,
+.menu-link {
+  @apply flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium text-muted-foreground;
+}
+.nav-link:hover,
+.menu-link[data-highlighted] {
+  @apply bg-background text-foreground;
+}
+.nav-link[aria-current='page'],
+.nav-link[data-current],
+.menu-link[aria-current='page'] {
+  @apply bg-background font-bold text-primary;
+}
+.mobile-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mobile-nav .nav-link {
+  @apply min-w-0 flex-col justify-center gap-1 px-0.5 py-2 text-center text-xs;
+}
+.mobile-nav .nav-link:focus-visible {
+  outline-offset: -2px;
+}

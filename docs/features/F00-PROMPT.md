@@ -1,0 +1,7 @@
+# Initial Codex prompt — copy from here
+
+Work in this MotRail frontend repository. Read `AGENTS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `docs/features/F00.md` and `docs/design/brand/DESIGN.md` and `CODEX.md`. The approved identity is the car and sound wave; do not redraw the logo.
+
+Implement only F00 using React + TypeScript strict + Vite + Tailwind + shadcn/ui. First inspect the repository and present a concise plan and the required commands for my review before implementing. Preserve all existing documentation. Use stable compatible versions, record versions and the lockfile. Do not implement backend or external services. Use synthetic mocks, explicit placeholder routes, the approved identity and responsive shell. Respect acceptance criteria A01–A09. If brand instructions suggest a wider scope, F00 takes precedence. Follow ADR 010 and the frontend localization guidance in `docs/ARCHITECTURE.md`: use English for technical work and Spanish (Spain, `es-ES`) for all product UI, with localized messages and regional date, number and EUR formatting. Use the supplied tagline-free logo assets.
+
+Run available checks (lint, formatting, typecheck, build, tests); do not fabricate results. Check target viewport sizes, navigation and themes; if browser testing is unavailable, explain what remains untested. Finish with a summary, changed files, commands to start localhost, actual results, unapproved decisions and limitations. Do not push or deploy. Leave the feature pending my visual review.
