@@ -32,7 +32,8 @@ The locked install, lint, formatting, strict type checking, and production build
 
 - `src/components/` holds the shell, theme control, and adapted shadcn/ui primitives.
 - `src/features/dashboard/` holds the dashboard and its synthetic data adapter.
-- `src/localization.ts` holds the Spanish message catalog and shared regional formatters.
+- `src/i18n.ts` configures react-i18next with typed keys from `src/locales/es-ES.ts`. Use `useTranslation()` for product copy.
+- `src/localization.ts` holds the default locale and shared regional formatters.
 - `public/brand/` contains the supplied Brand Kit v2 assets used by the app.
 - `tests/` contains the Chromium acceptance checks.
 

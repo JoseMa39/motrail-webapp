@@ -11,5 +11,7 @@ Preserve approved brand artwork and use the supplied tagline-free assets for F00
 ## Workflow
 Inspect the repository and existing tools; present a concise plan; implement small changes; run available checks; report commands, actual results, changed files, limitations and reproduction steps. Do not fabricate tests, backend behavior, integration or deployment. Do not push, make destructive commits or perform external changes without permission. Document decisions and update status only when verified.
 
+The user runs MotRail from their own terminal. Start the web app only when the user explicitly asks, including for checks that launch it automatically.
+
 ## Repository-specific rules
 React/TS strict/Vite/Tailwind/shadcn. Read `docs/design/brand/DESIGN.md` and `CODEX.md`; F00 defines its scope. Use original kit assets, do not redraw the logo. Semantic tokens, accessible components, mobile-first, visible focus, keyboard navigation and loading/empty/error states. Synthetic fixtures behind adapters; do not call nonexistent endpoints. Do not store credentials or private data in localStorage.

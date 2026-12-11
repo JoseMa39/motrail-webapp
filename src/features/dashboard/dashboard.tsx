@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
@@ -8,12 +9,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { Badge, Button, Card } from '../../components/ui/primitives'
-import {
-  formatCurrency,
-  formatDate,
-  formatNumber,
-  messages,
-} from '../../localization'
+import { formatCurrency, formatDate, formatNumber } from '../../localization'
 import type { DashboardData, DashboardSource } from './demo-data'
 
 const counters = [
@@ -28,6 +24,7 @@ type LoadState =
   | { status: 'ready'; data: DashboardData }
 
 export function Dashboard({ source }: { source: DashboardSource }) {
+  const { t } = useTranslation()
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
 
@@ -53,25 +50,25 @@ export function Dashboard({ source }: { source: DashboardSource }) {
         <div>
           <Badge className="mb-3 bg-card text-muted-foreground">
             <FlaskConical size={14} aria-hidden="true" />
-            {messages.demo}
+            {t('demo')}
           </Badge>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {messages.overview}
+            {t('overview')}
           </h1>
-          <p className="mt-2 text-muted-foreground">{messages.greeting}</p>
+          <p className="mt-2 text-muted-foreground">{t('greeting')}</p>
         </div>
         <Button asChild>
           <Link to="/presupuestos/nuevo">
             <Plus size={19} aria-hidden="true" />
-            {messages.newQuotation}
+            {t('newQuotation')}
           </Link>
         </Button>
       </header>
 
-      {state.status === 'loading' && <p role="status">{messages.loading}</p>}
+      {state.status === 'loading' && <p role="status">{t('loading')}</p>}
       {state.status === 'error' && (
         <Card className="space-y-3 p-5">
-          <p role="alert">{messages.loadError}</p>
+          <p role="alert">{t('loadError')}</p>
           <Button
             variant="outline"
             type="button"
@@ -80,7 +77,7 @@ export function Dashboard({ source }: { source: DashboardSource }) {
               setAttempt(attempt + 1)
             }}
           >
-            {messages.retry}
+            {t('retry')}
           </Button>
         </Card>
       )}
@@ -99,7 +96,7 @@ export function Dashboard({ source }: { source: DashboardSource }) {
                 </span>
                 <dl>
                   <dt className="text-sm font-medium text-muted-foreground">
-                    {messages[key]}
+                    {t(key)}
                   </dt>
                   <dd className="text-2xl font-bold tabular-nums">
                     {formatNumber(state.data.counts[key])}
@@ -115,11 +112,11 @@ export function Dashboard({ source }: { source: DashboardSource }) {
                 id="activity-heading"
                 className="border-b border-border p-5 text-lg font-semibold"
               >
-                {messages.recentActivity}
+                {t('recentActivity')}
               </h2>
               {state.data.activity.length === 0 ? (
                 <p className="p-5 text-muted-foreground">
-                  {messages.emptyActivity}
+                  {t('emptyActivity')}
                 </p>
               ) : (
                 <ul className="divide-y divide-border">
@@ -129,11 +126,9 @@ export function Dashboard({ source }: { source: DashboardSource }) {
                       className="grid gap-2 p-5 sm:grid-cols-[1fr_auto] sm:items-center"
                     >
                       <div>
-                        <p className="font-semibold">
-                          {messages[activity.event]}
-                        </p>
+                        <p className="font-semibold">{t(activity.event)}</p>
                         <p className="text-sm text-muted-foreground">
-                          {messages[activity.vehicle]}
+                          {t(activity.vehicle)}
                         </p>
                       </div>
                       <div className="text-sm sm:text-right">

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useRef } from 'react'
 import {
   CarFront,
@@ -11,7 +12,6 @@ import {
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { DropdownMenu } from 'radix-ui'
-import { messages } from '../localization'
 import { ThemeControl } from './theme'
 
 export const destinations = [
@@ -50,16 +50,18 @@ function NavigationLink({
 }: {
   destination: (typeof destinations)[number]
 }) {
+  const { t } = useTranslation()
   const { path, label, Icon } = destination
   return (
     <NavLink to={path} end={path === '/'} className="nav-link">
       <Icon size={20} aria-hidden="true" />
-      <span>{messages[label]}</span>
+      <span>{t(label)}</span>
     </NavLink>
   )
 }
 
 export function AppShell() {
+  const { t } = useTranslation()
   const { pathname } = useLocation()
   const previousPath = useRef(pathname)
   const main = useRef<HTMLElement>(null)
@@ -76,13 +78,13 @@ export function AppShell() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <a href="#main-content" className="skip-link">
-        {messages.skipNavigation}
+        {t('skipNavigation')}
       </a>
       <aside className="desktop-sidebar sticky top-0 hidden h-dvh flex-col border-r border-border bg-card lg:flex">
         <div className="flex h-16 items-center border-b border-border px-2">
           <Brand />
         </div>
-        <nav className="space-y-1 p-3" aria-label={messages.primaryNavigation}>
+        <nav className="space-y-1 p-3" aria-label={t('primaryNavigation')}>
           {destinations.map((destination) => (
             <NavigationLink key={destination.path} destination={destination} />
           ))}
@@ -108,7 +110,7 @@ export function AppShell() {
 
       <nav
         className="mobile-nav fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-border bg-card lg:hidden"
-        aria-label={messages.primaryNavigation}
+        aria-label={t('primaryNavigation')}
       >
         {mobilePrimary.map((destination) => (
           <NavigationLink key={destination.path} destination={destination} />
@@ -119,7 +121,7 @@ export function AppShell() {
             data-current={moreActive || undefined}
           >
             <Ellipsis size={20} aria-hidden="true" />
-            <span>{messages.more}</span>
+            <span>{t('more')}</span>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content
@@ -127,7 +129,7 @@ export function AppShell() {
               align="end"
               sideOffset={8}
               collisionPadding={12}
-              aria-label={messages.additionalNavigation}
+              aria-label={t('additionalNavigation')}
               onCloseAutoFocus={(event) => {
                 if (document.activeElement === main.current)
                   event.preventDefault()
@@ -138,7 +140,7 @@ export function AppShell() {
                 <DropdownMenu.Item key={path} asChild>
                   <NavLink to={path} className="menu-link">
                     <Icon size={19} aria-hidden="true" />
-                    {messages[label]}
+                    {t(label)}
                   </NavLink>
                 </DropdownMenu.Item>
               ))}

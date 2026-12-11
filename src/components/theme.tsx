@@ -1,6 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { SunMoon } from 'lucide-react'
-import { messages } from '../localization'
 
 const themes = ['system', 'light', 'dark'] as const
 type Theme = (typeof themes)[number]
@@ -33,12 +33,13 @@ applyTheme()
 systemTheme.addEventListener('change', applyTheme)
 
 export function ThemeControl() {
+  const { t } = useTranslation()
   const [theme, setTheme] = useState(preferredTheme)
 
   return (
     <label className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm">
       <SunMoon size={18} aria-hidden="true" />
-      <span className="sr-only">{messages.theme}</span>
+      <span className="sr-only">{t('theme')}</span>
       <select
         className="min-h-11 bg-card text-foreground"
         value={theme}
@@ -57,7 +58,7 @@ export function ThemeControl() {
       >
         {themes.map((value) => (
           <option key={value} value={value}>
-            {messages[value]}
+            {t(value)}
           </option>
         ))}
       </select>
