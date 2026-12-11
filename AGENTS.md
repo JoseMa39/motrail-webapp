@@ -6,7 +6,7 @@ Write all source code, identifiers, comments, technical documentation, tests, AP
 
 Use Spanish (Spain, `es-ES`) for all user-facing content, including navigation, labels, buttons, forms, validation messages, notifications, errors and accessibility text. Use terminology familiar to automotive repair workshops in Spain. Spanish is the only supported locale initially. Keep localized messages separate from application logic and use shared locale-aware formatting for dates, numbers and EUR currency so additional languages can be added without significant refactoring. See ADR 010 and the frontend localization section in `docs/ARCHITECTURE.md`.
 
-Preserve approved brand artwork and use the supplied tagline-free assets for F00.
+Preserve approved brand artwork and use the supplied tagline-free assets in the application.
 
 ## Workflow
 Inspect the repository and existing tools; present a concise plan; implement small changes; run available checks; report commands, actual results, changed files, limitations and reproduction steps. Do not fabricate tests, backend behavior, integration or deployment. Do not push, make destructive commits or perform external changes without permission. Document decisions and update status only when verified.
@@ -14,4 +14,4 @@ Inspect the repository and existing tools; present a concise plan; implement sma
 The user runs MotRail from their own terminal. Start the web app only when the user explicitly asks, including for checks that launch it automatically.
 
 ## Repository-specific rules
-React/TS strict/Vite/Tailwind/shadcn. Read `docs/design/brand/DESIGN.md` and `CODEX.md`; F00 defines its scope. Use original kit assets, do not redraw the logo. Semantic tokens, accessible components, mobile-first, visible focus, keyboard navigation and loading/empty/error states. Synthetic fixtures behind adapters; do not call nonexistent endpoints. Do not store credentials or private data in localStorage.
+React/TS strict/Vite/Tailwind/shadcn. Read `docs/design/brand/DESIGN.md` and `docs/design/brand/CODEX.md` for shared guidance, and the relevant feature specification for scope. For the shared shell and workshop dashboard, use the approved visual direction in `docs/design/mockups/F01/DESIGN.md`. Use original kit assets, do not redraw the logo. Use `src/styles/tokens.css` as the source of truth for shared semantic color values. Use accessible components, mobile-first, visible focus, keyboard navigation and loading/empty/error states. Synthetic fixtures behind adapters; do not call nonexistent endpoints. Do not store credentials or private data in localStorage.

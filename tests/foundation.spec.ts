@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-for (const width of [390, 768, 1440]) {
+for (const width of [320, 390, 768, 1024, 1440]) {
   test(`dashboard and quotation navigation fit at ${width}px`, async ({
     page,
   }) => {
@@ -14,11 +14,35 @@ for (const width of [390, 768, 1440]) {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES')
     await expect(
-      page.getByRole('heading', { name: 'Resumen del taller' }),
+      page.getByRole('heading', { name: '¡Hola, Álex!' }),
     ).toBeVisible()
-    await expect(page.getByText('En reparación')).toBeVisible()
+    await expect(page.getByText('En reparación', { exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('main').getByText('Taller Horizonte'),
+    ).toBeVisible()
+    await expect(page.getByText('Vehículos activos')).toBeVisible()
+    const pending = page.getByRole('region', {
+      name: 'Presupuestos por aprobar',
+    })
+    await expect(pending.getByText('PRE-1042')).toBeVisible()
+    await expect(
+      page
+        .getByRole('region', { name: 'Presupuestos aprobados recientemente' })
+        .getByText('PRE-1040'),
+    ).toBeVisible()
+    await expect(
+      page
+        .getByRole('region', { name: 'Vehículos listos para recoger' })
+        .getByText('DEMO-04'),
+    ).toBeVisible()
+    await expect(
+      page
+        .getByRole('region', { name: 'Actividad reciente' })
+        .locator('time')
+        .first(),
+    ).toHaveAttribute('datetime', '2026-12-10T11:00:00+01:00')
     await expect(page.getByText(/315,50\s€/)).toBeVisible()
-    await expect(page.getByText(/10 dic 2026/)).toBeVisible()
+    await expect(pending.getByText(/10 dic 2026.*10:15/)).toBeVisible()
     await expect(page.getByRole('link', { name: 'Inicio' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -35,6 +59,18 @@ for (const width of [390, 768, 1440]) {
     await expect(
       page.getByRole('link', { name: 'Presupuestos', exact: true }),
     ).toHaveAttribute('aria-current', 'page')
+    await page.getByRole('link', { name: 'Volver al inicio' }).click()
+    const register = page.getByRole('link', { name: 'Registrar vehículo' })
+    await expect(register).toHaveAccessibleName(
+      'Registrar vehículo Próximamente',
+    )
+    await register.click()
+    await expect(page).toHaveURL('/vehiculos/nuevo')
+    await page.getByRole('link', { name: 'Volver al inicio' }).click()
+    const voice = page.getByRole('link', { name: 'Presupuesto por voz' })
+    await expect(voice).toHaveAccessibleName('Presupuesto por voz Próximamente')
+    await voice.click()
+    await expect(page).toHaveURL('/presupuestos/nuevo/voz')
     expect(externalRequests).toEqual([])
   })
 }
@@ -105,3 +141,35 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(violations).toEqual([])
   })
 }
+
+test('mobile metrics precede the primary action and stay above the bottom navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const metric = page.getByText('Vehículos activos', { exact: true })
+  const action = page.getByRole('link', { name: 'Nuevo presupuesto' })
+  const navigation = page.getByRole('navigation', {
+    name: 'Navegación principal',
+  })
+  await expect(metric).toBeVisible()
+  expect((await metric.boundingBox())!.y).toBeLessThan(
+    (await action.boundingBox())!.y,
+  )
+  const { y, height } = (await action.boundingBox())!
+  expect(y + height).toBeLessThan((await navigation.boundingBox())!.y)
+
+  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  )
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  )
+  const lastEvent = page
+    .getByRole('region', { name: 'Actividad reciente' })
+    .getByRole('listitem')
+    .last()
+  const last = (await lastEvent.boundingBox())!
+  expect(last.y + last.height).toBeLessThan((await navigation.boundingBox())!.y)
+})

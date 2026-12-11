@@ -1,6 +1,6 @@
 # MotRail frontend
 
-F00 is ready for founder visual review. The Spanish (`es-ES`) workshop demo includes a responsive shell, dashboard, theme selector, and placeholders for future sections.
+The Spanish (`es-ES`) workshop demo includes a responsive shell, theme selector and the F01 operational dashboard. The dashboard shows workshop counters, work queues, a timeline and quick actions for upcoming features.
 
 ## Run locally
 
@@ -37,6 +37,11 @@ The locked install, lint, formatting, strict type checking, and production build
 - `public/brand/` contains the supplied Brand Kit v2 assets used by the app.
 - `tests/` contains the Chromium acceptance checks.
 
+## Design references
+
+- [Brand Kit and shared design guidance](docs/design/brand/README.md) cover the original assets and semantic tokens. [Runtime semantic tokens](src/styles/tokens.css) live in source and are imported by `src/styles.css`.
+- [Approved app shell and dashboard reference](docs/design/mockups/F01/DESIGN.md) shows how to apply the shared identity. See [F01.1](docs/features/F01.1.md) for the implementation and visual review results.
+
 ## Scope
 
-All dashboard data is synthetic. The quotation action and future sections are placeholders. Theme preference is the only persisted data. F00 includes a web manifest and icons. Offline use and installability have not been verified. See [F00](docs/features/F00.md) and [the decision register](docs/DECISIONS.md).
+All dashboard data is synthetic. The quotation action and future sections are placeholders. Theme preference is the only persisted data. F00 includes a web manifest and icons. Offline use and installability have not been verified. See [F00](docs/features/F00.md), [F01](docs/features/F01.md) and [the decision register](docs/DECISIONS.md).

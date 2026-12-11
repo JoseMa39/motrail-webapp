@@ -5,8 +5,7 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router'
 import { AppShell, destinations } from './components/app-shell'
 import { Button, Card } from './components/ui/primitives'
 import { Dashboard } from './features/dashboard/dashboard'
-import { demoDashboard } from './features/dashboard/demo-data'
-import type { TranslationKey } from './i18n'
+import { demoDashboard, demoWorkshop } from './features/dashboard/demo-data'
 import './i18n'
 import './styles.css'
 
@@ -14,7 +13,12 @@ function Placeholder({
   titleKey,
   missing = false,
 }: {
-  titleKey: TranslationKey
+  titleKey:
+    | (typeof destinations)[number]['label']
+    | 'newQuotation'
+    | 'registerVehicle'
+    | 'voiceQuotation'
+    | 'notFound'
   missing?: boolean
 }) {
   const { t } = useTranslation()
@@ -41,7 +45,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route element={<AppShell />}>
+        <Route element={<AppShell workshop={demoWorkshop} />}>
           <Route index element={<Dashboard source={demoDashboard} />} />
           {destinations
             .filter(({ path }) => path !== '/')
@@ -55,6 +59,14 @@ createRoot(document.getElementById('root')!).render(
           <Route
             path="/presupuestos/nuevo"
             element={<Placeholder titleKey="newQuotation" />}
+          />
+          <Route
+            path="/vehiculos/nuevo"
+            element={<Placeholder titleKey="registerVehicle" />}
+          />
+          <Route
+            path="/presupuestos/nuevo/voz"
+            element={<Placeholder titleKey="voiceQuotation" />}
           />
           <Route
             path="*"

@@ -5,11 +5,11 @@ import { clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
 const buttonVariants = cva(
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold text-sm',
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 font-semibold text-sm',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground hover:opacity-90',
+        primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
         outline: 'border border-border bg-card hover:bg-background',
       },
     },
@@ -47,12 +47,21 @@ export function Card({ className, ...props }: ComponentProps<'div'>) {
   )
 }
 
-export function Badge({ className, ...props }: ComponentProps<'span'>) {
+export function Badge({
+  className,
+  tone,
+  ...props
+}: ComponentProps<'span'> & { tone?: 'warning' | 'success' }) {
   return (
     <span
       className={twMerge(
         clsx(
-          'inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-semibold',
+          'inline-flex items-center gap-2 text-xs font-semibold',
+          tone
+            ? 'rounded-md px-2 py-1'
+            : 'rounded-full border border-border px-3 py-1',
+          tone === 'warning' && 'bg-warning-surface text-warning',
+          tone === 'success' && 'bg-success-surface text-success',
           className,
         ),
       )}

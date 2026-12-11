@@ -27,42 +27,86 @@ export const destinations = [
 const mobilePrimary = destinations.slice(0, 3)
 const mobileAdditional = destinations.slice(3)
 
-function Brand({ compact = false }: { compact?: boolean }) {
-  const name = compact ? 'symbol' : 'wordmark'
+function Brand({ sidebar = false }: { sidebar?: boolean }) {
   return (
-    <Link to="/" className="inline-flex min-h-11 items-center rounded-md">
-      <img
-        className="brand-light"
-        src={`/brand/${name}-light.svg`}
-        alt="MotRail"
-      />
-      <img
-        className="brand-dark"
-        src={`/brand/${name}-dark.svg`}
-        alt="MotRail"
-      />
+    <Link
+      to="/"
+      className="inline-flex min-h-11 min-w-0 items-center rounded-md"
+    >
+      {sidebar ? (
+        <picture>
+          <source media="(max-width: 1023px)" srcSet="/brand/symbol-dark.svg" />
+          <img
+            className="w-12 max-w-full lg:w-full"
+            src="/brand/wordmark-dark.svg"
+            alt="MotRail"
+          />
+        </picture>
+      ) : (
+        <>
+          <img
+            className="brand-light w-36 max-w-full"
+            src="/brand/wordmark-light.svg"
+            alt="MotRail"
+          />
+          <img
+            className="brand-dark w-36 max-w-full"
+            src="/brand/wordmark-dark.svg"
+            alt="MotRail"
+          />
+        </>
+      )}
     </Link>
+  )
+}
+
+function Avatar({ operator }: { operator: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-8 shrink-0 place-items-center rounded-full bg-neutral-surface font-bold text-neutral"
+    >
+      {Array.from(operator)[0]}
+    </span>
   )
 }
 
 function NavigationLink({
   destination,
+  sidebar = false,
 }: {
   destination: (typeof destinations)[number]
+  sidebar?: boolean
 }) {
   const { t } = useTranslation()
   const { path, label, Icon } = destination
   return (
-    <NavLink to={path} end={path === '/'} className="nav-link">
+    <NavLink
+      to={path}
+      end={path === '/'}
+      className="nav-link"
+      title={sidebar ? t(label) : undefined}
+    >
       <Icon size={20} aria-hidden="true" />
-      <span>{t(label)}</span>
+      <span className={sidebar ? 'sr-only lg:not-sr-only' : undefined}>
+        {t(label)}
+      </span>
     </NavLink>
   )
 }
 
-export function AppShell() {
+export function AppShell({
+  workshop,
+}: {
+  workshop: { name: string; operator: string }
+}) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const currentDestination = destinations.find(
+    ({ path }) =>
+      path === pathname || (path !== '/' && pathname.startsWith(path + '/')),
+  )
+  const settings = destinations[destinations.length - 1]
   const previousPath = useRef(pathname)
   const main = useRef<HTMLElement>(null)
   const moreActive = mobileAdditional.some(({ path }) => pathname === path)
@@ -76,30 +120,68 @@ export function AppShell() {
   }, [pathname])
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="min-h-dvh md:grid md:grid-cols-[72px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]">
       <a href="#main-content" className="skip-link">
         {t('skipNavigation')}
       </a>
-      <aside className="desktop-sidebar sticky top-0 hidden h-dvh flex-col border-r border-border bg-card lg:flex">
-        <div className="flex h-16 items-center border-b border-border px-2">
-          <Brand />
+      <aside className="desktop-sidebar sticky top-0 hidden h-dvh flex-col gap-3 overflow-y-auto bg-sidebar p-2 text-sidebar-text md:flex lg:px-4 lg:py-5">
+        <div className="px-1 lg:px-2">
+          <Brand sidebar />
         </div>
-        <nav className="space-y-1 p-3" aria-label={t('primaryNavigation')}>
-          {destinations.map((destination) => (
-            <NavigationLink key={destination.path} destination={destination} />
+        <p className="hidden px-3 pb-2 text-sm text-sidebar-muted lg:block">
+          {workshop.name}
+        </p>
+        <nav
+          className="flex min-h-0 flex-1 flex-col gap-1"
+          aria-label={t('primaryNavigation')}
+        >
+          {destinations.slice(0, -1).map((destination) => (
+            <NavigationLink
+              key={destination.path}
+              destination={destination}
+              sidebar
+            />
           ))}
+          <div className="mt-auto pt-3">
+            <NavigationLink destination={settings} sidebar />
+          </div>
         </nav>
+        <div className="flex items-center justify-center gap-3 border-t border-sidebar-border py-3 lg:justify-start lg:px-3">
+          <Avatar operator={workshop.operator} />
+          <div className="sr-only text-sm lg:not-sr-only">
+            <p className="font-semibold">{workshop.operator}</p>
+            <p className="text-sidebar-muted">{t('myWorkshop')}</p>
+          </div>
+        </div>
       </aside>
 
-      <div className="min-w-0 pb-20 lg:pb-0">
-        <header className="flex min-h-14 items-center justify-between border-b border-border bg-card px-4 lg:min-h-16 lg:justify-end lg:px-8">
-          <div className="mobile-brand lg:hidden">
-            <Brand compact />
+      <div className="min-w-0 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <header className="sticky top-0 z-10 flex min-h-15 items-center justify-between gap-2 border-b border-border bg-card px-4 md:static md:min-h-16 md:px-6 lg:px-8">
+          <div className="min-w-0 md:hidden">
+            <Brand />
           </div>
-          <ThemeControl />
+          <p className="hidden min-w-0 text-sm text-muted-foreground md:block">
+            {t('myWorkshop')}
+            {currentDestination && (
+              <>
+                {' '}
+                <span aria-hidden="true">/</span> {t(currentDestination.label)}
+              </>
+            )}
+          </p>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <span className="hidden rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground md:inline">
+              {t('demo')}
+            </span>
+            <ThemeControl />
+            <span className="inline-flex" title={workshop.operator}>
+              <Avatar operator={workshop.operator} />
+              <span className="sr-only">{workshop.operator}</span>
+            </span>
+          </div>
         </header>
         <main
-          className="mx-auto max-w-[1440px] px-4 py-6 lg:p-8"
+          className="mx-auto max-w-[1264px] scroll-mt-16 px-4 pt-4.5 pb-6 md:p-6 lg:p-8"
           ref={main}
           id="main-content"
           tabIndex={-1}
@@ -109,7 +191,7 @@ export function AppShell() {
       </div>
 
       <nav
-        className="mobile-nav fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-border bg-card lg:hidden"
+        className="mobile-nav fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-border bg-card md:hidden"
         aria-label={t('primaryNavigation')}
       >
         {mobilePrimary.map((destination) => (
