@@ -28,6 +28,10 @@ const activityStyles = {
   },
   quotationSent: { Icon: Send, color: 'bg-warning-surface text-warning' },
   repairStarted: { Icon: Wrench, color: 'bg-progress-surface text-progress' },
+  CHANGES_REQUESTED: {
+    Icon: ClipboardList,
+    color: 'bg-warning-surface text-warning',
+  },
   quotationApproved: {
     Icon: ClipboardList,
     color: 'bg-success-surface text-success',
@@ -35,9 +39,9 @@ const activityStyles = {
 } as const
 
 const quickActions = [
-  { path: '/presupuestos/nuevo', label: 'newQuotation', Icon: Plus },
-  { path: '/vehiculos/nuevo', label: 'registerVehicle', Icon: CarFront },
-  { path: '/presupuestos/nuevo/voz', label: 'voiceQuotation', Icon: Mic },
+  { path: '/quotations/new', label: 'newQuotation', Icon: Plus },
+  { path: '/vehicles/new', label: 'registerVehicle', Icon: CarFront },
+  { path: '/quotations/new/voice', label: 'voiceQuotation', Icon: Mic },
 ] as const
 
 type LoadState =
@@ -59,6 +63,7 @@ type QueueItem = {
   timestamp: string
   reference?: string
   amount?: number
+  status?: 'PENDING' | 'CHANGES_REQUESTED' | 'ACCEPTED'
 }
 
 function WorkQueue({
@@ -70,7 +75,7 @@ function WorkQueue({
   grouped = false,
 }: {
   label: 'quotationAwaitingApproval' | 'readyVehicles' | 'approvedQuotations'
-  status: 'awaitingApproval' | 'readyForCollection' | 'approved'
+  status: 'PENDING' | 'readyForCollection' | 'ACCEPTED'
   empty: 'emptyAwaitingApproval' | 'emptyReady' | 'emptyApproved'
   items: QueueItem[]
   limit?: number
@@ -110,13 +115,25 @@ function WorkQueue({
                   </p>
                   <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
                     <span>{item.vehicle.reference}</span>
-                    {item.reference && <span>{item.reference}</span>}
+                    {item.reference && (
+                      <Link
+                        className="inline-flex min-h-11 items-center underline"
+                        to={`/quotations/${item.id}`}
+                      >
+                        {item.reference}
+                      </Link>
+                    )}
                   </p>
                   <Badge
                     className="mt-1"
-                    tone={status === 'awaitingApproval' ? 'warning' : 'success'}
+                    tone={
+                      (item.status ?? status) === 'PENDING' ||
+                      item.status === 'CHANGES_REQUESTED'
+                        ? 'warning'
+                        : 'success'
+                    }
                   >
-                    {t(status)}
+                    {t(item.status ?? status)}
                   </Badge>
                 </div>
                 <div className="col-start-2 flex flex-wrap items-baseline gap-x-3 md:col-start-3 md:grid md:justify-items-end md:gap-y-1">
@@ -144,9 +161,9 @@ function WorkshopOverview({
 }) {
   const { t } = useTranslation()
   const pending = data.quotations.filter(
-    ({ status }) => status === 'awaitingApproval',
+    ({ status }) => status === 'PENDING' || status === 'CHANGES_REQUESTED',
   )
-  const approved = data.quotations.filter(({ status }) => status === 'approved')
+  const approved = data.quotations.filter(({ status }) => status === 'ACCEPTED')
   const ready = data.activeVehicles.filter(({ status }) => status === 'ready')
   const inRepair = data.activeVehicles.filter(
     ({ status }) => status === 'inRepair',
@@ -215,7 +232,7 @@ function WorkshopOverview({
               </h2>
               <WorkQueue
                 label="quotationAwaitingApproval"
-                status="awaitingApproval"
+                status="PENDING"
                 empty="emptyAwaitingApproval"
                 items={pending}
                 grouped
@@ -225,7 +242,7 @@ function WorkshopOverview({
                 label="readyVehicles"
                 status="readyForCollection"
                 empty="emptyReady"
-                items={ready}
+                items={ready.map((item) => ({ ...item, status: undefined }))}
                 grouped
               />
             </section>
@@ -233,7 +250,7 @@ function WorkshopOverview({
           <Card>
             <WorkQueue
               label="approvedQuotations"
-              status="approved"
+              status="ACCEPTED"
               empty="emptyApproved"
               items={approved}
               limit={3}
@@ -268,7 +285,16 @@ function WorkshopOverview({
                       </span>
                       <div className="min-w-0">
                         <p className="text-sm font-semibold">
-                          {t(event.event)}
+                          {event.quotationId ? (
+                            <Link
+                              className="underline"
+                              to={`/quotations/${event.quotationId}`}
+                            >
+                              {t(event.event)}
+                            </Link>
+                          ) : (
+                            t(event.event)
+                          )}
                         </p>
                         <p className="my-1 break-words text-sm text-muted-foreground">
                           {event.vehicle.model} · {event.vehicle.reference}
@@ -336,9 +362,11 @@ export function Dashboard({ source }: { source: DashboardSource }) {
                 />
                 <span className="min-w-0">
                   <span className="block leading-tight">{t(label)}</span>
-                  <span className="block text-xs font-normal">
-                    {t('comingSoon')}
-                  </span>
+                  {label === 'voiceQuotation' && (
+                    <span className="block text-xs font-normal">
+                      {t('comingSoon')}
+                    </span>
+                  )}
                 </span>
               </Link>
             </Button>

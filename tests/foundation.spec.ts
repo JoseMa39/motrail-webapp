@@ -24,11 +24,11 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const pending = page.getByRole('region', {
       name: 'Presupuestos por aprobar',
     })
-    await expect(pending.getByText('PRE-1042')).toBeVisible()
+    await expect(pending.getByText('PRE-2026-1042')).toBeVisible()
     await expect(
       page
         .getByRole('region', { name: 'Presupuestos aprobados recientemente' })
-        .getByText('PRE-1040'),
+        .getByText('PRE-2026-1040'),
     ).toBeVisible()
     await expect(
       page
@@ -51,26 +51,27 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width)
     await page.getByRole('link', { name: 'Nuevo presupuesto' }).click()
-    await expect(page).toHaveURL('/presupuestos/nuevo')
+    await expect(page).toHaveURL('/quotations/new')
     await expect(
-      page.getByRole('heading', { name: 'Próximamente' }),
+      page.getByRole('heading', { name: 'Nuevo presupuesto' }),
     ).toBeVisible()
     await expect(page.getByRole('main')).toBeFocused()
     await expect(
       page.getByRole('link', { name: 'Presupuestos', exact: true }),
     ).toHaveAttribute('aria-current', 'page')
-    await page.getByRole('link', { name: 'Volver al inicio' }).click()
+    await page.getByRole('link', { name: 'Inicio' }).click()
     const register = page.getByRole('link', { name: 'Registrar vehículo' })
-    await expect(register).toHaveAccessibleName(
-      'Registrar vehículo Próximamente',
-    )
+    await expect(register).toHaveAccessibleName('Registrar vehículo')
     await register.click()
-    await expect(page).toHaveURL('/vehiculos/nuevo')
-    await page.getByRole('link', { name: 'Volver al inicio' }).click()
+    await expect(page).toHaveURL('/vehicles/new')
+    await expect(
+      page.getByRole('heading', { name: 'Registrar vehículo' }),
+    ).toBeVisible()
+    await page.getByRole('link', { name: 'Inicio' }).click()
     const voice = page.getByRole('link', { name: 'Presupuesto por voz' })
     await expect(voice).toHaveAccessibleName('Presupuesto por voz Próximamente')
     await voice.click()
-    await expect(page).toHaveURL('/presupuestos/nuevo/voz')
+    await expect(page).toHaveURL('/quotations/new/voice')
     expect(externalRequests).toEqual([])
   })
 }

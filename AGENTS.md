@@ -2,7 +2,7 @@
 Read `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` and `docs/ROADMAP.md` before changing code. Implement only the requested feature. Accepted decisions take precedence; report conflicts rather than changing the stack. Proposals are not mandates. Disclose assumptions, risks and deviations. Do not introduce paid services, large dependencies, secrets, real data or infrastructure changes without authorization.
 
 ## Language policy
-Write all source code, identifiers, comments, technical documentation, tests, API contracts, commit messages, pull requests and technical communication in English.
+Write all source code, identifiers, comments, technical documentation, tests, API contracts, commit messages, pull requests and technical communication in English. Use English browser routes, entity fields, stored status codes and API endpoints.
 
 Use Spanish (Spain, `es-ES`) for all user-facing content, including navigation, labels, buttons, forms, validation messages, notifications, errors and accessibility text. Use terminology familiar to automotive repair workshops in Spain. Spanish is the only supported locale initially. Keep localized messages separate from application logic and use shared locale-aware formatting for dates, numbers and EUR currency so additional languages can be added without significant refactoring. See ADR 010 and the frontend localization section in `docs/ARCHITECTURE.md`.
 

@@ -9,6 +9,18 @@ Use i18next with react-i18next for typed message lookup in React. Bundle the `es
 
 Keep dates, numbers, amounts and status codes in their underlying data representations. Format dates, numbers and EUR currency at the UI boundary through shared locale-aware formatters. Map status and error codes to localized messages while keeping API contracts in English. When introducing another locale, connect the document language and the shared formatters to the selected locale.
 
+## Vehicle demo data
+
+F02 uses a feature-scoped repository for a single fictional workshop. Vehicle identity, identifiers, workshop association and mileage history are separate fields in a versioned local snapshot. Dashboard projections consume the same repository. The repository interface is the replacement point for a future HTTP adapter. See ADR 011 and [F02](features/F02.md).
+
+## Customer demo data
+
+F03 uses a separate versioned workshop snapshot for fictional customers and their F02 workshop-vehicle associations. Both details screens use the same customer repository to change links and primary contacts. Vehicle fields remain in the vehicle repository. See ADR 012 and [F03](features/F03.md).
+
+## Quotation demo data
+
+F04 keeps draft content, finalized snapshots, lifecycle events and change requests in a versioned workshop snapshot. The quotation repository owns revision numbering and multi-record lifecycle writes. The calculator uses integer cents and exact decimal quantities. Document renderers consume the finalized snapshot and customer-facing presentation model. See [F04](features/F04.md) and ADR 013.
+
 ## Proposed design
 Organize the frontend by feature; share components only when justified. Put mock data behind feature interfaces; do not invent a live API. REST/OpenAPI is proposed; version contracts and generate a client when the backend exists. Backend modules: domain, usecases, infra, controllers; main as composition root, manual dependency injection. Domain must not import Gin, SQL or providers; use cases accept context.Context and interfaces; infrastructure implements ports; controllers translate HTTP. Modules own their data; avoid cross-module writes and dependency cycles. Initially use one PostgreSQL instance; columns for invariants and indexes, versioned JSONB for variable data. Introduce workers for slow tasks when needed, with retries, idempotency and limits; no broker yet. Consider a PostgreSQL job queue and transactional outbox later.
 

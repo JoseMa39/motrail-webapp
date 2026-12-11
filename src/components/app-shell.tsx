@@ -16,12 +16,12 @@ import { ThemeControl } from './theme'
 
 export const destinations = [
   { path: '/', label: 'home', Icon: LayoutDashboard },
-  { path: '/vehiculos', label: 'vehicles', Icon: CarFront },
-  { path: '/presupuestos', label: 'quotations', Icon: FileText },
-  { path: '/clientes', label: 'customers', Icon: Users },
-  { path: '/reparaciones', label: 'repairs', Icon: Wrench },
-  { path: '/historial', label: 'history', Icon: History },
-  { path: '/ajustes', label: 'settings', Icon: Settings },
+  { path: '/vehicles', label: 'vehicles', Icon: CarFront },
+  { path: '/quotations', label: 'quotations', Icon: FileText },
+  { path: '/customers', label: 'customers', Icon: Users },
+  { path: '/repairs', label: 'repairs', Icon: Wrench },
+  { path: '/history', label: 'history', Icon: History },
+  { path: '/settings', label: 'settings', Icon: Settings },
 ] as const
 
 const mobilePrimary = destinations.slice(0, 3)

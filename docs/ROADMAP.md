@@ -1,13 +1,14 @@
 # Roadmap — incremental proposal
-F00 is the first task; the remaining features have not been approved in detail. All statuses: pending.
+F00, F01 and F01.1 are complete. F02, F03 and F04 are implemented and verified for the local demo. F05 onward remains proposed.
 
 | ID | Feature | Observable outcome |
 |---|---|---|
 | F00 | Foundation | Responsive shell, theme, navigation and demo dashboard |
 | F01 | Dashboard | Activity and operational statuses with fixtures and UX states |
-| F02 | Vehicles | Manual registration and search; camera later |
-| F03 | Customers | Contacts and authorized vehicle associations |
-| F04 | Quotations | Create/edit line items, totals and versions |
+| F01.1 | Visual refinement | Shared navigation, theme tokens and dashboard refinements |
+| [F02](features/F02.md) | Vehicles | Search, manual registration, editing, mileage history, archive and restore with local demo persistence |
+| [F03](features/F03.md) | Customers | Search, registration, editing, archive and restore, and shared customer–vehicle associations with one primary contact |
+| [F04](features/F04.md) | Quotations | Drafts, deterministic totals, immutable revisions, manual responses and change requests, and downloadable PDFs |
 | F05 | AI-assisted quotation | Dictation/photos, mandatory human review |
 | F06 | Customer approval | Limited public view, version approval/rejection, separate consent |
 | F07 | WhatsApp | Share link; official automation after onboarding and cost validation |
