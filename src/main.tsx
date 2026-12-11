@@ -9,6 +9,9 @@ import {
   Route,
   RouterProvider,
 } from 'react-router'
+import { Provider } from 'react-redux'
+import { store } from './app/store'
+import { connectThemePreference } from './app/theme-preference'
 import { LegacyRoute, legacySections } from './components/legacy-route'
 import { AppShell, destinations } from './components/app-shell'
 import { Button, Card } from './components/ui/primitives'
@@ -191,8 +194,13 @@ const router = createBrowserRouter(
     </Route>,
   ),
 )
+const disconnectThemePreference = connectThemePreference(store)
+if (import.meta.hot) import.meta.hot.dispose(disconnectThemePreference)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
   </StrictMode>,
 )

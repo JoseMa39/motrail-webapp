@@ -16,6 +16,8 @@
 | 013 | Accepted | Use immutable finalized quotation snapshots, integer monetary calculations and explicit revision transitions in the local demo. Generate downloadable A4 documents locally. |
 | 014 | Accepted | Use English browser routes, entity fields, stored statuses and API endpoints. Use Spanish for user-facing content through internationalization. |
 
+| 015 | Accepted | Use Redux Toolkit and React Redux for shared client-side state. Keep persisted domain records in feature repositories. |
+
 
 ### ADR 011 — Vehicle demo persistence
 
@@ -46,5 +48,11 @@ Workshops need an exact record of each quotation as issued. A versioned local re
 **Date:** 2026-12-11. **Status:** Accepted for F04.
 
 Use English canonical browser paths and query parameters, alongside English entity fields, statuses and future API endpoints. Spanish remains the product locale through i18next. Redirect the existing Spanish browser URLs, including their contextual query parameters, to retain existing links.
+
+### ADR 015 — Shared client-side state
+
+**Date:** 2026-12-11. **Status:** Accepted.
+
+Provide a typed application store for workflows that need coordination across routes. Redux Toolkit and React Redux supply the store, Provider and typed hooks. The existing theme preference is the initial shared slice. Local React state remains appropriate for forms and filters, and feature repositories continue to own persisted records. A context-only approach could support isolated preferences, but would leave store conventions to later features.
 
 Accepted decisions originate in the project conversation. Proposals do not authorize purchases or irreversible changes. New ADRs should include context, decision, alternatives, consequences, status and date. Do not change accepted decisions without explicit approval.

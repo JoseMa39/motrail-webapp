@@ -9,6 +9,10 @@ Use i18next with react-i18next for typed message lookup in React. Bundle the `es
 
 Keep dates, numbers, amounts and status codes in their underlying data representations. Format dates, numbers and EUR currency at the UI boundary through shared locale-aware formatters. Map status and error codes to localized messages while keeping API contracts in English. When introducing another locale, connect the document language and the shared formatters to the selected locale.
 
+## Frontend state
+
+Redux Toolkit and React Redux manage shared client-side state. The app store and typed React hooks live in `src/app/`. The theme preference is the initial slice and retains the existing `motrail-theme` browser preference. Keep screen-specific inputs and filters in local React state. Persisted vehicle, customer and quotation records and their business rules belong to the feature repositories. See ADR 015.
+
 ## Vehicle demo data
 
 F02 uses a feature-scoped repository for a single fictional workshop. Vehicle identity, identifiers, workshop association and mileage history are separate fields in a versioned local snapshot. Dashboard projections consume the same repository. The repository interface is the replacement point for a future HTTP adapter. See ADR 011 and [F02](features/F02.md).
@@ -25,7 +29,7 @@ F04 keeps draft content, finalized snapshots, lifecycle events and change reques
 Organize the frontend by feature; share components only when justified. Put mock data behind feature interfaces; do not invent a live API. REST/OpenAPI is proposed; version contracts and generate a client when the backend exists. Backend modules: domain, usecases, infra, controllers; main as composition root, manual dependency injection. Domain must not import Gin, SQL or providers; use cases accept context.Context and interfaces; infrastructure implements ports; controllers translate HTTP. Modules own their data; avoid cross-module writes and dependency cycles. Initially use one PostgreSQL instance; columns for invariants and indexes, versioned JSONB for variable data. Introduce workers for slow tasks when needed, with retries, idempotency and limits; no broker yet. Consider a PostgreSQL job queue and transactional outbox later.
 
 ## Pending
-Routing, state management, forms, test runners, exact versions, migrations (Goose is a candidate), queue, authentication, tenancy, object storage, hosting, observability, OpenAPI tooling and mobile strategy. Do not purchase services. Provider decisions require an ADR and cost review.
+Routing, forms, test runners, exact versions, migrations (Goose is a candidate), queue, authentication, tenancy, object storage, hosting, observability, OpenAPI tooling and mobile strategy. Do not purchase services. Provider decisions require an ADR and cost review.
 
 ## Security by design
 The backend verifies identity, tenant, permissions and ownership/authorization; never trust client-provided IDs. Private access by default; limited, revocable and expiring approval links; separate evidence of version acceptance and consent. Encryption in transit, secrets outside Git, logs without PII, backups and tested restoration before production. No real identifiers in fixtures, logs or prompts. Do not cache private documents in service workers. Validate input and file limits; review threats before the pilot.

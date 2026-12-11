@@ -30,6 +30,7 @@ The [F04 validation notes](docs/features/F04.md#verification) record the latest 
 
 ## Structure
 
+- `src/app/` holds the Redux Toolkit store, typed hooks, and theme preference.
 - `src/components/` holds the shell, theme control, and adapted shadcn/ui primitives.
 - `src/features/dashboard/` holds the dashboard and demo quotation and activity projections.
 - `src/features/vehicles/` holds the vehicle UI, domain rules, local catalogue, and demo repository.
